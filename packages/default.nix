@@ -1,11 +1,11 @@
 pkgs: let
-  version = "0.2.51";
-  revision = "e5f6c56db916bfb90955c38c022e243dc5d69cb6";
+  upstream = builtins.fromJSON (builtins.readFile ./release.json);
+  inherit (upstream) version revision;
   src = pkgs.fetchFromGitHub {
     owner = "presire";
     repo = "hazkey-community";
     rev = revision;
-    hash = "sha256-KRSyFizGRwBE7qp96SYXbjZxL3HflrUfzXcO6O+G4zI=";
+    hash = upstream.sourceHash;
   };
   inherit (pkgs.stdenv.hostPlatform) system;
   release =
@@ -13,27 +13,26 @@ pkgs: let
       x86_64-linux = {
         arch = "amd64";
         multiarch = "x86_64-linux-gnu";
-        hash = "sha256-O3AFNxrCpkxTL7eX18Dr1FH5hcQdeSJuf+UGj3DnmTE=";
       };
       aarch64-linux = {
         arch = "arm64";
         multiarch = "aarch64-linux-gnu";
-        hash = "sha256-2VIabVXV3iV2XQn6UAtfvlbUpZ03c3DIgOwW491kk1M=";
       };
     }.${
       system
     };
   debFileName = "fcitx5-hazkey-community_${version}-1.trixie_${release.arch}.deb";
+  debHash = upstream.debianHashes.${release.arch};
   deb = pkgs.fetchurl {
     url = "https://github.com/presire/hazkey-community/releases/download/v${version}-community/${debFileName}";
-    inherit (release) hash;
+    hash = debHash;
   };
   buildInfo = pkgs.writeText "build-info.json" (builtins.toJSON {
       upstream = {inherit version revision;};
       inherit system;
       debianAsset = {
         fileName = debFileName;
-        sha256 = release.hash;
+        sha256 = debHash;
       };
     }
     + "\n");
@@ -57,6 +56,7 @@ pkgs: let
   };
   server = pkgs.callPackage ./server.nix {
     inherit common llama;
+    inherit (upstream) swiftpmHash;
     dictionary = assets;
   };
   settings = pkgs.callPackage ./client.nix {

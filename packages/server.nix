@@ -1,6 +1,7 @@
 {
   lib,
   swiftPackages,
+  swiftpmHash,
   fetchSwiftPMDeps,
   coreutils,
   makeWrapper,
@@ -22,7 +23,7 @@ in
     swiftpmDeps = fetchSwiftPMDeps {
       inherit (common) src;
       sourceRoot = "source/hazkey-server";
-      hash = "sha256-qPrO1I7RPiogdCV9hAxaQFmLlmHDU6e9KZk0O81vXes=";
+      hash = swiftpmHash;
     };
     swiftpmFlags = [
       "--traits"
