@@ -1,10 +1,10 @@
 {
-  "version": "0.2.54",
-  "revision": "4520d2412b213f06f6991e17b4e631a2dda1f29a",
-  "sourceHash": "sha256-70qkzX2Dt46YOv0/6yeCjCaiimnFyrNV80eV58v8Xqo=",
+  "version": "0.2.55",
+  "revision": "6904788175bf430e9f998908a8416466dee10a38",
+  "sourceHash": "sha256-FUvhwLlBu8/5NqK8o0fY+dPeHzCQpuGSRB4aiGHLVbk=",
   "debianHashes": {
-    "amd64": "sha256-EwLINSEYxvkmQ83PFFdeJH0NEaR7XYrRvw0OLG+07+M=",
-    "arm64": "sha256-94Rrt3kMFaPLibQW0qkqxU1aAhwHT1vhO0XIzWK0Otg="
+    "amd64": "sha256-BD7c6krRLsoYuYdP9BhtfDlWv8MzjyPBfS97aQ5XlWk=",
+    "arm64": "sha256-k2shZaAToNvDjat/VmLkzOHIRbZj170Uv7r+ewQ7brw="
   },
-  "swiftpmHash": "sha256-vBSROFiWdV0lBcOy8PAzhUUEFW9VL1pSo8ssT22KcSM="
+  "swiftpmHash": "sha256-03yOynxSSLT/2yJ5WCUbp2g4uc2JP8fBAjAm87Pd2eE="
 }
